@@ -1,5 +1,16 @@
 /* index.css — Global styles + design tokens
  *
+ * THEME (light / dark)
+ * ───────────────────
+ * Dark mode is class-based on the root element: <html class="dark">.
+ * - In the UI: use the “Light theme” / “Dark theme” control (top-right). Choice is
+ *   saved in localStorage under key `try4-theme` (`light` | `dark`).
+ * - In code: import { applyTheme } from './theme' then `applyTheme('dark')` or
+ *   `applyTheme('light')`.
+ * - First visit (no saved key): follows `prefers-color-scheme` until the user toggles.
+ * Semantic colours below are redefined under `.dark { ... }` so components keep using
+ * the same utilities (bg-surface, text-text-primary, etc.).
+ *
  * HOW TAILWIND MAPS TOKENS → CLASSES
  * Tailwind reads @theme and auto-generates utility classes from the token names.
  * It strips the category prefix (--color-, --font-) and creates classes:
@@ -24,6 +35,16 @@
 
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
 @theme {
 
   /* ── Primitives — raw palette values ──
@@ -42,7 +63,7 @@
   /* ── Semantic — purpose-based, reference primitives ──
    * These are the tokens you use in components.
    * e.g. --color-surface → bg-surface, --color-text-primary → text-text-primary */
-  --color-surface:        var(--color-cream-50);
+  --color-surface:        var(--color-cream-300);
   --color-card:           var(--color-cream-100);
   --color-text-primary:   var(--color-ink);
   --color-text-muted:     var(--color-ink-50);
@@ -59,9 +80,28 @@
   --color-btn-primary-hover:   var(--color-action-primary-hover);
   --color-btn-secondary:       var(--color-action-secondary);
   --color-btn-secondary-hover: var(--color-action-secondary-hover);
+  --color-on-btn-primary:      var(--color-cream-50);
 
   /* ── Typography ──
    * --font-{name} → font-{name}
    * e.g. --font-sans → font-sans (applied on <body> in index.html) */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Dark palette: semantic tokens only reference primitives (no raw hex here). */
+.dark {
+  --color-surface:        var(--color-gray-900);
+  --color-card:           var(--color-ink);
+  --color-text-primary:   var(--color-cream-100);
+  --color-text-muted:     var(--color-cream-300);
+  --color-text-secondary: var(--color-gray-500);
+  --color-action-primary:          var(--color-cream-200);
+  --color-action-primary-hover:    var(--color-cream-50);
+  --color-action-secondary:        var(--color-gray-700);
+  --color-action-secondary-hover:  var(--color-gray-500);
+  --color-btn-primary:         var(--color-action-primary);
+  --color-btn-primary-hover:   var(--color-action-primary-hover);
+  --color-btn-secondary:       var(--color-action-secondary);
+  --color-btn-secondary-hover: var(--color-action-secondary-hover);
+  --color-on-btn-primary:      var(--color-gray-900);
 }
