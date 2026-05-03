@@ -14,4 +14,17 @@ export default defineConfig({
     tailwindcss(),   // Scans your JSX for Tailwind classes and builds only the CSS you actually use
   ],
   root: 'src',
+  // Output outside `root` avoids serving a stale `src/dist` during `npm run dev`.
+  build: {
+    outDir: '../dist',
+    emptyOutDir: true,
+  },
+  server: {
+    port: 5173,
+    strictPort: true,
+    watch: {
+      usePolling: true,
+      interval: 200,
+    },
+  },
 });
